@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
   --ink: #182230;
-  --muted: #667085;
+  --muted: #586474;
   --line: #c9dcd6;
-  --green: #087f68;
-  --green-dark: #066653;
+  --green: #066653;
+  --green-dark: #055747;
   --green-soft: #e8f7f2;
   --blue: #315fd1;
   --amber: #a15c00;
@@ -545,8 +545,8 @@ h2 { font-size: 18px; line-height: 1.3; letter-spacing: -.015em; font-weight: 70
 .auth-signout { border-color: #bfd4cd; background: #d8e6e1; }
 
 body.student-page {
-  --green: #7048c8;
-  --green-dark: #5736a4;
+  --green: #5736a4;
+  --green-dark: #45278e;
   --green-soft: #eee8fb;
   --canvas: #eeeaf6;
   --line: #d7cdea;
@@ -582,8 +582,8 @@ body.student-page a { color: #5736a4; }
 body.student-page .unicare-auth-submit { background: linear-gradient(100deg, #7048c8, #805ed2); }
 
 body[data-unicare-role="staff"] {
-  --green: #2864c5;
-  --green-dark: #1d4f9e;
+  --green: #1d4f9e;
+  --green-dark: #153f83;
   --green-soft: #e7effc;
   --blue: #2864c5;
   --canvas: #e8eef8;
@@ -831,6 +831,102 @@ body[data-unicare-role="manager"] .manager-page .card:hover {
   box-shadow: 0 14px 26px rgb(30 78 68 / 13%);
 }
 
+body.student-page .app { padding-bottom: 78px; }
+.student-page .bottomnav { grid-template-columns: repeat(2, 1fr); }
+.student-page .status { color: #066e5b; }
+.student-page .topbar #textSize {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid #cabde0;
+  border-radius: 9px;
+  color: #5736a4;
+  background: #e6def0;
+  font-size: 12px;
+  font-weight: 750;
+}
+.student-page .slot:disabled {
+  cursor: not-allowed;
+  border-style: dashed;
+  color: #667085;
+  background: #eceff1;
+}
+.student-page .notice.error {
+  border-color: #e8b8b2;
+  color: #8f302a;
+  background: #fff3f1;
+}
+.staff-page .workflow-guide,
+.staff-page .expert-tools {
+  margin: 0 0 12px;
+  padding: 12px 15px;
+  border: 1px solid #cbd8eb;
+  border-radius: 10px;
+  background: #eef3fa;
+}
+.staff-page .workflow-guide summary,
+.staff-page .expert-tools summary,
+.staff-page .bulk-tools summary,
+.staff-page .exception-audit summary,
+.manager-page .chart-details summary {
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 750;
+}
+.staff-page .workflow-guide p,
+.staff-page .expert-tools p {
+  margin: 8px 0 0;
+  color: #5f6b7b;
+}
+.staff-page kbd {
+  padding: 2px 5px;
+  border: 1px solid #b9c9de;
+  border-radius: 4px;
+  color: #223b5d;
+  background: white;
+  font: inherit;
+  font-size: 12px;
+}
+.staff-page .queue-row {
+  grid-template-columns: 22px 66px minmax(150px, 1fr) 140px 28px;
+}
+.staff-page .queue-select {
+  display: grid;
+  place-items: center;
+}
+.staff-page .queue-select input {
+  width: 18px;
+  height: 18px;
+  accent-color: #2864c5;
+}
+.staff-page .bulk-tools {
+  padding: 13px 18px;
+  border-top: 1px solid #edf0f3;
+  background: #f7f9fc;
+}
+.staff-page .bulk-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.staff-page .bulk-controls label { font-weight: 700; }
+.staff-page .bulk-controls select {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+.staff-page #bulkNotice { min-height: 1.4em; margin: 8px 0 0; color: var(--muted); }
+.staff-page .exception-audit { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.staff-page .exception-audit ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+.manager-page .chart-details { margin-top: 14px; padding-top: 11px; border-top: 1px solid var(--line); }
+.manager-page .chart-details table { width: 100%; margin-top: 8px; border-collapse: collapse; text-align: left; }
+.manager-page .chart-details th,
+.manager-page .chart-details td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.manager-page .chart-details th { font-weight: 700; }
+
 .student-page .booking-progress { margin: 0 0 18px; padding: 12px 14px; border: 1px solid #ded5f0; border-radius: 12px; background: linear-gradient(110deg, #f8f5ff, #f0ebf9); }
 .student-page .booking-progress-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
 .student-page .booking-progress-label span { color: #7354b8; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
@@ -856,4 +952,17 @@ body[data-unicare-role="manager"] .manager-page .card:hover {
   body[data-unicare-role="staff"] .staff-page .card:hover,
   body[data-unicare-role="staff"] .staff-page .stat:hover,
   body[data-unicare-role="manager"] .manager-page .card:hover { transform: none; }
+}
+@media (max-width: 900px) {
+  .staff-page .queue-row { grid-template-columns: 22px 58px minmax(140px, 1fr) 130px; }
+}
+@media (max-width: 1000px) {
+  .staff-page .grid { grid-template-columns: minmax(0, 1fr); }
+  .manager-page .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .staff-page .queue-row { grid-template-columns: 22px 52px minmax(0, 1fr); }
+  .staff-page .queue-row .status { grid-column: 3; margin-top: 5px; }
+  .staff-page .workflow-guide, .staff-page .expert-tools { margin-right: 0; }
+  .staff-page .bulk-controls { align-items: stretch; flex-direction: column; }
 }

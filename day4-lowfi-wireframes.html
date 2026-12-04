@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniCare — Day 4 Low-Fidelity Wireframes</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202124;
+      --muted: #555;
+      --line: #777;
+      --soft-line: #b6b6b6;
+      --paper: #fff;
+      --shade: #ededed;
+      --shade-2: #f7f7f7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #e7e7e7; font: 15px/1.45 Arial, sans-serif; }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+    h1 { margin: 0 0 5px; font-size: 30px; }
+    h2 { margin: 0 0 12px; font-size: 20px; }
+    h3 { margin: 0 0 8px; font-size: 16px; }
+    p { margin: 0 0 10px; }
+    .intro, .frame { margin-bottom: 20px; padding: 18px; border: 1px solid #999; background: var(--paper); }
+    .intro { border-radius: 12px; }
+    .flow { margin-top: 28px; }
+    .frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .frame { min-width: 0; }
+    .caption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+    .phone { width: min(100%, 340px); min-height: 430px; margin: auto; padding: 16px; border: 2px solid #555; border-radius: 18px; background: #fafafa; }
+    .phone-head, .bar-head { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--soft-line); font-weight: 700; }
+    .eyebrow { margin: 14px 0 5px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .box { margin: 10px 0; padding: 12px; border: 1px solid var(--line); background: var(--paper); }
+    .button { display: block; width: 100%; margin-top: 10px; padding: 11px; border: 2px solid #555; background: var(--shade); text-align: center; font-weight: 700; }
+    .button.secondary { background: white; }
+    .field { display: flex; justify-content: space-between; gap: 10px; padding: 10px; border: 1px solid var(--line); background: white; }
+    .slot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .slot { padding: 12px 8px; border: 1px solid var(--line); background: white; text-align: center; }
+    .slot.selected { border: 3px solid #333; background: var(--shade); }
+    .slot.unavailable { color: #444; background: #dedede; text-decoration: line-through; }
+    .notice { margin: 12px 0; padding: 10px; border: 2px dashed #555; background: var(--shade); }
+    .desktop { min-height: 430px; border: 2px solid #555; background: #fafafa; }
+    .desktop-bar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--shade); }
+    .desktop-body { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr); gap: 12px; padding: 14px; }
+    .queue, .panel, .metric, .chart { border: 1px solid var(--line); background: white; }
+    .queue-title, .panel-title { padding: 10px; border-bottom: 1px solid var(--soft-line); font-weight: 700; }
+    .row { display: grid; grid-template-columns: 62px minmax(0, 1fr) 100px; gap: 8px; align-items: center; padding: 12px 10px; border-bottom: 1px solid #ccc; }
+    .pill { display: inline-block; padding: 4px 7px; border: 1px solid #555; background: var(--shade); font-size: 12px; }
+    .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px; }
+    .metric { padding: 12px; }
+    .metric strong { display: block; margin-top: 5px; font-size: 23px; }
+    .manager-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin: 14px; }
+    .chart { min-height: 180px; padding: 12px; }
+    .bars { display: flex; align-items: end; gap: 10px; height: 115px; margin-top: 14px; border-bottom: 1px solid #555; }
+    .bars i { flex: 1; border: 1px solid #555; background: #d7d7d7; }
+    .bars i:nth-child(2), .bars i:nth-child(5) { background: #aaa; }
+    .outcome { display: grid; grid-template-columns: 78px 1fr 30px; gap: 8px; align-items: center; margin: 13px 0; font-size: 13px; }
+    .track { height: 14px; border: 1px solid #777; background: #eee; }
+    .track i { display: block; height: 100%; background: #999; }
+    .daily-table { width: calc(100% - 28px); margin: 0 14px 14px; border-collapse: collapse; }
+    .daily-table th, .daily-table td { padding: 7px; border: 1px solid #aaa; text-align: left; }
+    .annotation { margin-top: 8px; padding: 8px; border-left: 4px solid #666; background: #f1f1f1; font-size: 13px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 760px) {
+      .frames { grid-template-columns: 1fr; }
+      .desktop-body, .manager-grid { grid-template-columns: 1fr; }
+      .metric-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media print {
+      body { background: white; }
+      main { max-width: none; padding: 8mm; }
+      .intro, .frame { break-inside: avoid; box-shadow: none; }
+      .flow { break-before: page; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <h1>UniCare low-fidelity wireframes</h1>
+    <p>Day 4 design artifact · grayscale structure, before decorative styling · fictional data only</p>
+    <p>These are digital sketches for the fixed exam flows. They describe intended structure and exception paths; they are not research observations or usability-test results.</p>
+  </header>
+
+  <section class="flow">
+    <h2>Flow A — Student booking and rescheduling</h2>
+    <div class="frames">
+      <article class="frame">
+        <h3>Alternative A — Calendar with time grid</h3>
+        <div class="phone">
+          <div class="phone-head"><span>UniCare</span><span>Text size</span></div>
+          <p class="eyebrow">Step 1 of 3</p><h3>Visit details</h3>
+          <div class="box"><strong>Reason for visit</strong><div class="field"><span>General consultation</span><span>⌄</span></div></div>
+          <p class="eyebrow">Step 2 of 3</p><h3>Choose a time</h3>
+          <div class="field"><span>Tuesday, 15 December</span><span>Change date</span></div>
+          <div class="slot-grid">
+            <div class="slot">9:00 AM</div><div class="slot selected">10:30 AM<br><small>Selected</small></div>
+            <div class="slot">11:30 AM</div><div class="slot">2:00 PM</div>
+          </div>
+          <div class="button">Review appointment</div>
+          <p class="caption">Decision: selected for a direct, recognizable time choice; larger targets and review step reduce selection errors.</p>
+        </div>
+        <p class="caption">Option A: date and time are visible together, reducing recall and navigation.</p>
+      </article>
+      <article class="frame">
+        <h3>Alternative B — Sequential time cards</h3>
+        <div class="phone">
+          <div class="phone-head"><span>UniCare</span><span>Text size</span></div>
+          <p class="eyebrow">Step 2 of 3</p><h3>Choose a day</h3>
+          <div class="field"><span>Tue · 15 Dec</span><span>Available</span></div>
+          <div class="field"><span>Wed · 16 Dec</span><span>Available</span></div>
+          <div class="field"><span>Thu · 17 Dec</span><span>Few times</span></div>
+          <h3>Available times</h3>
+          <div class="box">9:00 AM</div><div class="box">10:30 AM · Selected</div><div class="box">2:00 PM</div>
+          <div class="button">Continue</div>
+          <p class="caption">Trade-off: clearer single-step focus, but more scrolling and repeated navigation.</p>
+        </div>
+        <p class="caption">Option B remains an alternative to compare during formative testing; no participant preference is assumed.</p>
+      </article>
+      <article class="frame">
+        <h3>Review and confirmation</h3>
+        <div class="phone">
+          <div class="phone-head"><span>UniCare</span><span>Step 3 of 3</span></div>
+          <h3>Review appointment</h3>
+          <div class="box"><strong>Reason</strong><p>General consultation</p><strong>Date and time</strong><p>Tuesday, 15 December · 10:30 AM</p><strong>Location</strong><p>Main health centre</p></div>
+          <div class="button">Confirm appointment</div><div class="button secondary">Back to choose time</div>
+          <div class="annotation">After confirmation, show the booked details and a clear next action.</div>
+        </div>
+        <p class="caption">Happy path: review before commit; visible summary supports error prevention and user control.</p>
+      </article>
+      <article class="frame">
+        <h3>Exception — Slot becomes unavailable</h3>
+        <div class="phone">
+          <div class="phone-head"><span>UniCare</span><span>Step 2 of 3</span></div>
+          <h3>Choose a time</h3>
+          <div class="notice"><strong>This time is no longer available.</strong><br>Your visit reason is saved. Choose another available time.</div>
+          <div class="slot-grid"><div class="slot unavailable">10:30 AM<br><small>Unavailable</small></div><div class="slot">11:30 AM</div><div class="slot">2:00 PM</div></div>
+          <div class="button">Review new time</div>
+        </div>
+        <p class="caption">Exception path: explain the conflict, preserve entered choices, and offer alternatives without pretending the booking succeeded.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="flow">
+    <h2>Flow B — Staff patient flow and exceptions</h2>
+    <div class="frames">
+      <article class="frame">
+        <h3>Today’s queue</h3>
+        <div class="desktop">
+          <div class="desktop-bar"><strong>Patient flow</strong><span>Search patients · Check in</span></div>
+          <div class="desktop-body">
+            <div class="queue"><div class="queue-title">Today’s queue · Search and filter</div>
+              <div class="row"><span>09:10</span><span>Ada M.<br><small>Consult · Room 3</small></span><span class="pill">Waiting</span></div>
+              <div class="row"><span>09:30</span><span>Leo C.<br><small>Test follow-up · Room 1</small></span><span class="pill">With nurse</span></div>
+              <div class="row"><span>10:30</span><span>Sam N.<br><small>Consult · Room 2</small></span><span class="pill">Waiting</span></div>
+              <div class="box">Bulk update selected appointments</div>
+            </div>
+            <aside class="panel"><div class="panel-title">Resolve exception</div><div class="box">Select late arrival or double booking</div><div class="button">Review options</div><div class="box">Recent resolution notes</div></aside>
+          </div>
+        </div>
+        <p class="caption">Happy path: status is shown in the queue; search and check-in actions stay near the relevant records.</p>
+      </article>
+      <article class="frame">
+        <h3>Exception — Late arrival</h3>
+        <div class="desktop">
+          <div class="desktop-bar"><strong>Resolve late arrival</strong><span>Appointment · 09:45</span></div>
+          <div class="desktop-body">
+            <div class="queue"><div class="queue-title">Appointment and current queue context</div><div class="row"><span>09:45</span><span>Fictional patient<br><small>General consultation</small></span><span class="pill">Late</span></div><div class="annotation">Check whether the clinician can still attend before changing the queue.</div></div>
+            <aside class="panel"><div class="panel-title">Choose one action</div><div class="box">Add to queue as waiting</div><div class="box">Offer next available time</div><div class="box">Transfer to nurse</div><div class="button">Apply resolution</div></aside>
+          </div>
+        </div>
+        <p class="caption">Exception path: preserve the appointment record, show the consequence of each choice, and confirm the queue update.</p>
+      </article>
+      <article class="frame">
+        <h3>Exception — Double booking</h3>
+        <div class="desktop">
+          <div class="desktop-bar"><strong>Double booking · 10:30 AM</strong><span>Two appointments found</span></div>
+          <div class="desktop-body">
+            <div class="queue"><div class="queue-title">Keep both appointment records visible</div><div class="row"><span>10:30</span><span>Sam N.<br><small>Room 2</small></span><span class="pill">Waiting</span></div><div class="row"><span>10:30</span><span>Maria A.<br><small>Needs resolution</small></span><span class="pill">Conflict</span></div></div>
+            <aside class="panel"><div class="panel-title">Resolution options</div><div class="box">Move one appointment to 11:00</div><div class="box">Assign separate room</div><div class="button">Confirm and add note</div></aside>
+          </div>
+        </div>
+        <p class="caption">Error prevention: show the conflict explicitly and avoid silently deleting either appointment.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="flow">
+    <h2>Flow C — Manager weekly overview</h2>
+    <article class="frame">
+      <h3>Overview, comparison, and details</h3>
+      <div class="desktop">
+        <div class="desktop-bar"><strong>Weekly overview</strong><span>Reporting period: This week ⌄</span></div>
+        <div class="metric-grid">
+          <div class="metric">Average wait<strong>18 min</strong></div><div class="metric">Utilisation<strong>82%</strong></div><div class="metric">No-show rate<strong>6.2%</strong></div><div class="metric">Appointments<strong>462</strong></div>
+        </div>
+        <div class="manager-grid">
+          <div class="chart"><strong>Average waiting time by day · minutes</strong><div class="bars"><i style="height:60%"></i><i style="height:83%"></i><i style="height:67%"></i><i style="height:50%"></i><i style="height:57%"></i><i style="height:40%"></i><i style="height:43%"></i></div><p class="caption">Zero baseline · Mon–Sun</p></div>
+          <div class="chart"><strong>Appointment outcomes · total 462</strong><div class="outcome"><span>Completed</span><div class="track"><i style="width:91%"></i></div><b>420</b></div><div class="outcome"><span>Missed</span><div class="track"><i style="width:6%"></i></div><b>28</b></div><div class="outcome"><span>Cancelled</span><div class="track"><i style="width:3%"></i></div><b>14</b></div></div>
+        </div>
+        <table class="daily-table"><caption class="sr-only">Daily waiting time values available on demand</caption><thead><tr><th>Daily values (details on demand)</th><th>Wait</th></tr></thead><tbody><tr><td>Monday</td><td>18 min</td></tr><tr><td>Tuesday</td><td>25 min</td></tr></tbody></table>
+      </div>
+      <p class="caption">The live prototype uses sample data. Summary cards answer “how is the week performing?”, the period selector filters the view, and the accessible daily table provides exact values on demand.</p>
+    </article>
+  </section>
+
+  <section class="flow">
+    <h2>Principles applied to these wireframes</h2>
+    <div class="frame">
+      <p><strong>Norman:</strong> named actions are signifiers; review and back controls support user control; slot state is visible; unavailable times are constrained; confirmation and exception messages provide feedback.</p>
+      <p><strong>Gestalt:</strong> proximity groups appointment details; similarity makes repeated slot and status controls recognizable; figure/ground separates active cards from the page.</p>
+      <p><strong>Nielsen:</strong> visibility of system status, error prevention, user control and freedom, consistency, and minimalist design are shown in the booking and queue layouts.</p>
+      <p><strong>WCAG checks to verify on the implemented prototype:</strong> text contrast, text resizing, visible keyboard focus, programmatic labels, non-colour status cues, and chart text alternatives. These wireframes are grayscale and do not establish conformance.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

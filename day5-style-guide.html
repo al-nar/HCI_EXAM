@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniCare — Mini Design System</title>
+  <style>
+    :root {
+      --ink: #182230;
+      --muted: #586474;
+      --student: #5736a4;
+      --student-action: #7048c8;
+      --staff: #1d4f9e;
+      --staff-action: #2864c5;
+      --manager: #066653;
+      --manager-action: #066653;
+      --line: #c9dcd6;
+      --surface: #fff;
+      --canvas: #dceae6;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #eef1ef; font: 14px/1.45 Arial, sans-serif; }
+    main { max-width: 1050px; margin: 0 auto; padding: 24px; background: white; }
+    h1 { margin: 0; font-size: 26px; }
+    h2 { margin: 18px 0 8px; font-size: 16px; }
+    p { margin: 4px 0; }
+    .subtitle, .note { color: var(--muted); }
+    .tokens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .token, .component { padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+    .swatch { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; font-weight: 700; }
+    .chip { width: 30px; height: 24px; border: 1px solid #888; border-radius: 4px; }
+    .table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .table th, .table td { padding: 7px; border: 1px solid #c8cfcc; text-align: left; vertical-align: top; }
+    .table th { background: #f1f6f2; }
+    .components { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .state { display: inline-block; margin: 3px 4px 2px 0; padding: 4px 6px; border: 1px solid #999; border-radius: 5px; background: #f5f5f5; font-size: 11px; }
+    .button { display: inline-block; padding: 7px 10px; border-radius: 6px; color: white; font-weight: 700; }
+    .student { background: var(--student-action); }
+    .staff { background: var(--staff-action); }
+    .manager { background: var(--manager-action); }
+    .focus { outline: 3px solid #111; outline-offset: 2px; }
+    .disabled { color: #555; background: #ddd; }
+    .status { padding: 3px 7px; border: 1px solid #777; border-radius: 999px; background: #eee; }
+    .exception { border: 2px dashed #555; background: #f2f2f2; }
+    .footer { margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    @media (max-width: 760px) {
+      main { padding: 16px; }
+      .tokens, .components { grid-template-columns: 1fr; }
+      .table { font-size: 11px; }
+    }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: white; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>UniCare mini design system</h1>
+    <p class="subtitle">Day 5 style guide · shared structure, distinct role accents · 4px spacing base</p>
+  </header>
+
+  <h2>Colour tokens and contrast</h2>
+  <div class="tokens">
+    <div class="token"><div class="swatch"><span class="chip" style="background:#182230"></span>Primary text #182230</div><p>16.03:1 on white; 12.94:1 on shared canvas.</p></div>
+    <div class="token"><div class="swatch"><span class="chip" style="background:#586474"></span>Secondary text #586474</div><p>6.02:1 on white; 4.86:1 on shared canvas.</p></div>
+    <div class="token"><div class="swatch"><span class="chip" style="background:#5736a4"></span>Student text accent #5736A4</div><p>8.51:1 on white; 6.01:1 on student navigation surface.</p></div>
+    <div class="token"><div class="swatch"><span class="chip" style="background:#7048c8"></span>Student action #7048C8</div><p>6.09:1 for white button text.</p><span class="button student">Book</span></div>
+    <div class="token"><div class="swatch"><span class="chip" style="background:#1d4f9e"></span>Staff text accent #1D4F9E</div><p>7.88:1 on white; 6.26:1 on staff navigation surface.</p></div>
+    <div class="token"><div class="swatch"><span class="chip" style="background:#2864c5"></span>Staff action #2864C5</div><p>5.65:1 for white button text.</p><span class="button staff">Check in</span></div>
+    <div class="token"><div class="swatch"><span class="chip" style="background:#066653"></span>Manager action #066653</div><p>6.92:1 for white button text; 5.59:1 on shared canvas.</p><span class="button manager">Export</span></div>
+    <div class="token"><div class="swatch"><span class="chip" style="background:#c9dcd6"></span>Border #C9DCD6</div><p>Use borders with labels or shape; never rely on colour alone.</p></div>
+    <div class="token"><div class="swatch"><span class="chip" style="background:#fff"></span>Surface #FFFFFF</div><p>Cards, menus, forms, and chart backgrounds.</p></div>
+  </div>
+  <p class="note">Contrast ratios calculated for the listed foreground/background pairs. Text uses WCAG AA minimums (4.5:1 normal; 3:1 large); re-check any new pairings and gradients.</p>
+
+  <h2>Type, spacing, and layout</h2>
+  <table class="table">
+    <thead><tr><th>Token</th><th>Specification</th><th>Usage</th></tr></thead>
+    <tbody>
+      <tr><td>Body</td><td>15px / 1.55 line height</td><td>Readable default; do not encode essential state by size alone.</td></tr>
+      <tr><td>Small labels</td><td>12–13px, medium/bold</td><td>Use sparingly; preserve contrast and visible form labels.</td></tr>
+      <tr><td>Headings</td><td>H1 30px; H2 18px; component title 15–17px</td><td>Keep semantic heading order.</td></tr>
+      <tr><td>Spacing</td><td>4px base; common 8, 12, 16, 24px</td><td>Use a consistent rhythm for groups, cards, and page margins.</td></tr>
+      <tr><td>Targets and focus</td><td>Controls generally 44px+ high; visible 3px focus outline</td><td>Keyboard and touch operation; verify individual small icons.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Reusable components and states</h2>
+  <div class="components">
+    <div class="component"><strong>Primary / secondary button</strong><p><span class="button student">Default</span> <span class="button staff focus">Focus</span> <span class="button disabled">Disabled</span></p><span class="state">Hover: darken role action</span><span class="state">Focus: visible outline</span><span class="state">Error: adjacent message</span></div>
+    <div class="component"><strong>Appointment slot</strong><p><span class="state">Available</span><span class="state focus">Selected</span><span class="state disabled">Unavailable</span></p><span class="state">Use text and border, not colour alone</span></div>
+    <div class="component"><strong>Status badge</strong><p><span class="status">Waiting</span> <span class="status">Arrived</span></p><span class="state">Default: text + shape</span><span class="state">Changed: announce update</span></div>
+    <div class="component"><strong>Text field / select</strong><p><span class="state">Label</span><span class="state focus">Focus</span><span class="state disabled">Disabled</span></p><span class="state">Error: inline explanation and recovery</span></div>
+    <div class="component"><strong>Card / KPI</strong><p><span class="state">Default</span><span class="state">Hover lift</span><span class="state">No data</span></p><span class="state">Keep title, value, period and context together</span></div>
+    <div class="component"><strong>Notice / exception</strong><p class="exception" style="padding:6px">Explain issue, consequence, and next step.</p><span class="state">Success</span><span class="state">Error</span><span class="state">Keyboard accessible</span></div>
+  </div>
+
+  <h2>Use and maintenance</h2>
+  <p>Use role accents consistently: purple for the student mobile flow, blue for staff operations, and green for management. Shared components retain the same spacing, labels, focus, and disabled/error behavior. Status always includes readable text. Chart colours are accompanied by labels and values.</p>
+  <p>In a two-week Agile cycle, maintain tokens and component states in version control. Review proposed changes with design, engineering, and accessibility checks; include keyboard, text-resize, contrast, and responsive checks in the Definition of Done. Update this guide and the change log with each approved component change.</p>
+  <div class="footer">Accessibility note: ratios above apply to the stated pairs only; this guide is not a full WCAG conformance audit. Validate every production screen and state.</div>
+</main>
+</body>
+</html>

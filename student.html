@@ -8,109 +8,146 @@
     :root{--ink:#182230;--muted:#667085;--line:#e4e7ec;--green:#176b4d;--green-dark:#10533b;--green-soft:#edf7f2;--paper:#fff;--canvas:#f5f7f6}
     *{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--canvas)}button,select{font:inherit}.app{max-width:430px;min-height:100vh;margin:auto;background:var(--paper);position:relative;padding-bottom:76px}.topbar{height:68px;padding:14px 20px;display:flex;align-items:center;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight800}.mark{width28px;height28px;border-radius8px;background:var(--green);display:grid;place-items:center;color:white;font-size16px}.account{margin-left:auto;width38px;height38px;border-radius50%;background:#eef2ef;display:grid;place-items:center;font-size12px;font-weight800}.content{padding:22px 20px}.eyebrow{font-size12px;font-weight700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.title-row{display:flex;align-items:center;justify-content:space-between;margin:5px 0 18px}.title-row h1{font-size25px;margin:0}.primary,.secondary,.textbtn{border-radius9px;min-height44px;padding10px 14px;font-weight750;cursor:pointer}.primary{border:1px solid var(--green);background:var(--green);color:white}.primary:hover{background:var(--green-dark)}.secondary{border:1px solid var(--line);background:white;color:var(--ink)}.textbtn{border:0;background:transparent;color:var(--green)}.card{border:1px solid var(--line);border-radius14px;background:white;padding16px;margin-bottom12px}.card-head{display:flex;justify-content:space-between;align-items:flex-start}.status{border-radius999px;padding5px 9px;font-size11px;font-weight800;background:var(--green-soft);color:var(--green)}.appointment-name{font-size16px;font-weight800;margin:12px 0 4px}.meta{color:var(--muted);font-size13px;line-height1.55}.actions{display:flex;gap8px;margin-top14px}.section-title{font-size14px;margin:20px 0 10px}.queue{display:flex;align-items:center;gap12px}.queue-icon{width42px;height42px;border-radius10px;background:#f0f3f1;display:grid;place-items:center;font-size18px}.queue strong{display:block;font-size14px}.progress{margin-top14px;height6px;background:#edf0ee;border-radius999px;overflow:hidden}.progress i{display:block;width:58%;height100%;background:var(--green)}.screen{display:none}.screen.active{display:block}.back{border:0;background:transparent;color:var(--green);font-weight750;padding:8px 0 14px}.stepper{display:flex;gap6px;margin:0 0 18px}.stepper i{height4px;flex:1;border-radius999px;background:#e8ece9}.stepper i.done{background:var(--green)}.field{display:grid;gap8px;margin:14px 0}.field label{font-size13px;font-weight800}.field select{width:100%;height48px;border:1px solid var(--line);border-radius9px;background:white;padding0 12px}.slots{display:grid;grid-template-columns:repeat(2,1fr);gap8px}.slot{min-height68px;border:1px solid var(--line);border-radius10px;background:white;text-align:left;padding12px}.slot span{display:block;color:var(--muted);font-size12px;margin-bottom5px}.slot strong{font-size15px}.slot.selected{border:2px solid var(--green);background:var(--green-soft)}.full{width:100%;margin-top16px}.summary{display:grid;grid-template-columns:40px 1fr;gap12px;padding14px 0;border-bottom:1px solid var(--line)}.summary:last-child{border0}.summary-icon{width36px;height36px;border-radius9px;background:var(--green-soft);display:grid;place-items:center;color:var(--green)}.notice{border:1px solid #b8dfca;background:#eff8f3;color:#176b4d;border-radius10px;padding12px;font-size13px;line-height1.4;margin-bottom14px}.bottomnav{position:absolute;bottom:0;left:0;right:0;height72px;border-top:1px solid var(--line);background:white;display:grid;grid-template-columns:repeat(3,1fr)}.navitem{border:0;background:white;color:var(--muted);font-size11px}.navitem strong{display:block;font-size18px;margin-bottom3px}.navitem.active{color:var(--green);font-weight800}@media(max-width:500px){.app{max-width:none}}
   </style>
-  <link rel="stylesheet" href="unicare-ui.css?v=card-hover-v2">
+  <link rel="stylesheet" href="unicare-ui.css?v=exam-sequence-4">
   <script src="unicare-storage.js"></script>
 </head>
 <body class="student-page" data-unicare-role="student">
   <main class="app">
-    <header class="topbar"><div class="brand"><span class="mark">+</span> UniCare</div><div class="account" aria-label="Student account">AM</div></header>
+    <header class="topbar"><div class="brand"><span class="mark">+</span> UniCare</div><button class="textbtn" id="textSize" type="button" aria-label="Use larger text" aria-pressed="false">Aa Text size</button></header>
     <div class="content">
       <section class="screen active" id="homeScreen">
         <div class="eyebrow">Wednesday, 10 December</div>
         <div class="title-row"><h1>Good morning, Amina</h1></div>
         <article class="card"><div class="card-head"><span class="eyebrow">Next appointment</span><span class="status">Confirmed</span></div><div class="appointment-name">General consultation</div><div class="meta">Tuesday, 15 December · 10:30 AM<br>Main health centre</div><div class="actions"><button class="primary" data-screen="appointments">View appointment</button><button class="secondary" id="homeReschedule">Reschedule</button></div></article>
-        <h2 class="section-title">Visit day update</h2>
-        <article class="card queue"><div class="queue-icon">◷</div><div><strong>Current wait estimate: 18 minutes</strong><div class="meta">Position 4 in the general queue</div><div class="progress"><i></i></div></div></article>
         <button class="primary full" id="homeBook">Book an appointment</button>
       </section>
       <section class="screen" id="appointments">
         <div class="eyebrow">Wednesday, 10 December</div>
         <div class="title-row"><h1>Appointments</h1><button class="primary" id="book">Book</button></div>
-        <article class="card"><div class="card-head"><span class="eyebrow">Upcoming</span><span class="status">Confirmed</span></div><div class="appointment-name">General consultation</div><div class="meta">Tuesday, 15 December<br>10:30 AM · Main health centre</div><div class="actions"><button class="secondary" id="reschedule">Reschedule</button><button class="textbtn" id="cancel">Cancel</button></div><div class="cancel-confirm" id="cancelConfirm" hidden><span>Cancel this appointment?</span><button class="secondary" id="keepAppointment">Keep it</button><button class="danger-button" id="confirmCancel">Confirm cancellation</button></div></article>
-        <h2 class="section-title">On your visit day</h2>
-        <article class="card queue"><div class="queue-icon">◷</div><div><strong>Estimated wait: 18 minutes</strong><div class="meta">Position 4 in the general queue</div><div class="progress"><i></i></div></div></article>
+        <article class="card"><div class="card-head"><span class="eyebrow">Upcoming</span><span class="status">Confirmed</span></div><div class="appointment-name">General consultation</div><div class="meta">Tuesday, 15 December<br>10:30 AM · Main health centre</div><div class="actions"><button class="secondary" id="reschedule">Reschedule</button></div></article>
       </section>
       <section class="screen" id="reason">
         <button class="back" data-back="appointments">← Appointments</button><div class="booking-progress"><div class="booking-progress-label"><span>STEP 1 OF 3</span><strong>Visit details</strong></div><div class="stepper" aria-label="Booking step 1 of 3"><i class="done"></i><i></i><i></i></div></div>
         <div class="eyebrow">New appointment</div><div class="title-row"><h1>Visit details</h1></div>
-        <div class="card"><div class="field"><label for="visitReason">Reason for visit</label><select id="visitReason"><option>General consultation</option><option>Repeat prescription</option><option>Test follow-up</option></select></div><div class="field"><label for="visitType">Preferred clinician</label><select id="visitType"><option>No preference</option><option>General practitioner</option><option>Nurse</option></select></div></div>
+        <div class="card"><div class="field"><label for="visitReason">Reason for visit</label><select id="visitReason"><option>General consultation</option><option>Test follow-up</option></select></div></div>
         <button class="primary full" id="chooseSlot">Choose a time</button>
       </section>
       <section class="screen" id="slot">
         <button class="back" data-back="reason">← Visit details</button><div class="booking-progress"><div class="booking-progress-label"><span>STEP 2 OF 3</span><strong>Choose a time</strong></div><div class="stepper" aria-label="Booking step 2 of 3"><i class="done"></i><i class="done"></i><i></i></div></div>
         <div class="eyebrow">Available times</div><div class="title-row"><h1>Tuesday, 15 December</h1></div>
-        <div class="slots" id="slotList"><button class="slot" data-time="09:00"><span>Morning</span><strong>9:00 AM</strong></button><button class="slot selected" data-time="10:30"><span>Morning</span><strong>10:30 AM</strong></button><button class="slot" data-time="11:30"><span>Late morning</span><strong>11:30 AM</strong></button><button class="slot" data-time="14:00"><span>Afternoon</span><strong>2:00 PM</strong></button></div>
-        <button class="primary full" id="review">Review appointment</button>
+        <div class="notice error" id="slotConflict" role="alert" hidden></div>
+        <div class="slots" id="slotList"><button class="slot" data-time="09:00" aria-pressed="false"><span>Morning</span><strong>9:00 AM</strong></button><button class="slot selected" data-time="10:30" aria-pressed="true"><span>Morning</span><strong>10:30 AM</strong></button><button class="slot" data-time="11:30" aria-pressed="false"><span>Late morning</span><strong>11:30 AM</strong></button><button class="slot" data-time="14:00" aria-pressed="false"><span>Afternoon</span><strong>2:00 PM</strong></button></div>
+        <button class="primary full" id="review" disabled>Review appointment</button>
       </section>
       <section class="screen" id="reviewScreen">
         <button class="back" data-back="slot">← Choose time</button><div class="booking-progress"><div class="booking-progress-label"><span>STEP 3 OF 3</span><strong>Review & confirm</strong></div><div class="stepper" aria-label="Booking step 3 of 3"><i class="done"></i><i class="done"></i><i class="done"></i></div></div>
         <div class="eyebrow">Review</div><div class="title-row"><h1>Confirm appointment</h1></div>
-        <article class="card"><div class="summary"><div class="summary-icon">◎</div><div><strong>General consultation</strong><div class="meta" id="reviewReason">No preference</div></div></div><div class="summary"><div class="summary-icon">◷</div><div><strong id="reviewTime">Tuesday, 15 Dec · 10:30 AM</strong><div class="meta">Main health centre</div></div></div></article>
+        <article class="card"><div class="summary"><div class="summary-icon">◎</div><div><strong id="reviewReason">General consultation</strong><div class="meta">Reason for visit</div></div></div><div class="summary"><div class="summary-icon">◷</div><div><strong id="reviewTime">Tuesday, 15 Dec · 10:30 AM</strong><div class="meta">Main health centre</div></div></div></article>
         <button class="primary full" id="confirm">Confirm appointment</button>
       </section>
-      <section class="screen" id="profileScreen">
-        <div class="eyebrow">Your account</div><div class="title-row"><h1>Profile & access</h1></div>
-        <article class="card"><div class="appointment-name">Amina Mensah</div><div class="meta">Student account · AM-2048</div></article>
-        <h2 class="section-title">Accessibility</h2>
-        <article class="card"><div class="card-head"><strong>Text size</strong><button class="secondary" id="textSize">Increase text</button></div><div class="meta">Choose a comfortable reading size.</div></article>
-        <article class="card"><div class="card-head"><strong>Account details</strong></div><div class="meta">Your profile and appointment information.</div></article>
-      </section>
     </div>
-    <nav class="bottomnav" aria-label="Student navigation"><button class="navitem active" data-screen="homeScreen" aria-current="page"><strong>⌂</strong>Home</button><button class="navitem" data-screen="appointments"><strong>□</strong>Appointments</button><button class="navitem" data-screen="profileScreen"><strong>◎</strong>Profile</button></nav>
+    <nav class="bottomnav" aria-label="Student navigation"><button class="navitem active" data-screen="homeScreen" aria-current="page"><strong>⌂</strong>Home</button><button class="navitem" data-screen="appointments"><strong>□</strong>Appointments</button></nav>
   </main>
   <script>
     const storageKey='unicare:student:data';
-    const defaultState={screen:'homeScreen',reason:'General consultation',clinician:'No preference',selectedTime:'10:30',appointment:{reason:'General consultation',time:'10:30',status:'Confirmed'},largeText:false};
+    const defaultState={screen:'homeScreen',reason:'General consultation',selectedTime:'10:30',appointment:{reason:'General consultation',time:'10:30',status:'Confirmed'},largeText:false};
     const savedState=window.UniCareStorage.read(storageKey,null);
     const state={...defaultState,...(savedState||{}),appointment:{...defaultState.appointment,...(savedState?.appointment||{})}};
+    delete state.clinician;
+    const allowedReasons=['General consultation','Test follow-up'];
+    if(!allowedReasons.includes(state.reason))state.reason='General consultation';
+    if(!allowedReasons.includes(state.appointment.reason))state.appointment.reason='General consultation';
     const timeLabels={'09:00':'9:00 AM','10:30':'10:30 AM','11:30':'11:30 AM','14:00':'2:00 PM'};
-    const screens=['homeScreen','appointments','reason','slot','reviewScreen','profileScreen'];
+    const screens=['homeScreen','appointments','reason','slot','reviewScreen'];
     const persist=()=>window.UniCareStorage.write(storageKey,state);
-    let selectedTime=timeLabels[state.selectedTime]?state.selectedTime:'10:30';
+    let selectedTime=timeLabels[state.selectedTime]?state.selectedTime:(state.slotConflictHandled?'':'10:30');
     state.selectedTime=selectedTime;
     const reasonInput=document.getElementById('visitReason');
-    const clinicianInput=document.getElementById('visitType');
     reasonInput.value=[...reasonInput.options].some(option=>option.value===state.reason)?state.reason:'General consultation';
-    clinicianInput.value=[...clinicianInput.options].some(option=>option.value===state.clinician)?state.clinician:'No preference';
-    document.querySelectorAll('.slot').forEach(slot=>slot.classList.toggle('selected',slot.dataset.time===selectedTime));
+    document.querySelectorAll('.slot').forEach(slot=>{
+      const conflicted=slot.dataset.time==='09:00'&&state.slotConflictHandled===true;
+      slot.disabled=conflicted;
+      slot.querySelector('span').textContent=conflicted?'Just booked':'Available time';
+      slot.classList.toggle('selected',slot.dataset.time===selectedTime);
+      slot.setAttribute('aria-pressed',String(slot.dataset.time===selectedTime));
+    });
+    document.getElementById('review').disabled=!selectedTime;
     const renderAppointment=()=>{
       const appointment=state.appointment;
       const time=timeLabels[appointment.time]||timeLabels['10:30'];
       document.querySelector('#appointments .meta').innerHTML=`Tuesday, 15 December<br>${time} · Main health centre`;
       document.querySelector('#homeScreen .meta').innerHTML=`Tuesday, 15 December · ${time}<br>Main health centre`;
       document.querySelectorAll('#appointments .appointment-name,#homeScreen .appointment-name').forEach(node=>node.textContent=appointment.reason);
-      document.querySelectorAll('#appointments .status,#homeScreen .status').forEach(status=>{
-        status.textContent=appointment.status;
-        status.classList.toggle('cancelled',appointment.status==='Cancelled');
-      });
-      document.getElementById('cancel').disabled=appointment.status==='Cancelled';
       document.querySelectorAll('#appointments .notice').forEach(notice=>notice.remove());
-      const message=appointment.status==='Cancelled'
-        ?'Appointment cancelled. You can book another time when you are ready.'
-        :'Appointment confirmed for Tuesday, 15 December.';
-      document.querySelector('#appointments .card').insertAdjacentHTML('afterbegin',`<div class="notice">${message}</div>`);
+      document.querySelector('#appointments .card').insertAdjacentHTML('afterbegin','<div class="notice">Appointment confirmed for Tuesday, 15 December.</div>');
     };
-    function show(id){if(!screens.includes(id))return;document.querySelectorAll('.screen').forEach(screen=>screen.classList.toggle('active',screen.id===id));const activeTab=id==='profileScreen'?'profileScreen':id==='homeScreen'?'homeScreen':'appointments';document.querySelectorAll('.navitem').forEach(item=>{const active=item.dataset.screen===activeTab;item.classList.toggle('active',active);if(active)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')});state.screen=id;persist();window.scrollTo(0,0)}
+    function show(id){if(!screens.includes(id))return;document.querySelectorAll('.screen').forEach(screen=>screen.classList.toggle('active',screen.id===id));const activeTab=id==='homeScreen'?'homeScreen':'appointments';document.querySelectorAll('.navitem').forEach(item=>{const active=item.dataset.screen===activeTab;item.classList.toggle('active',active);if(active)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')});state.screen=id;persist();window.scrollTo(0,0)}
     renderAppointment();
     document.body.classList.toggle('large-text',state.largeText===true);
-    document.getElementById('textSize').textContent=state.largeText?'Standard text':'Increase text';
+    document.getElementById('textSize').setAttribute('aria-pressed',String(state.largeText===true));
+    document.getElementById('textSize').setAttribute('aria-label',state.largeText?'Use standard text':'Use larger text');
     show(screens.includes(state.screen)?state.screen:'homeScreen');
-    document.getElementById('book').onclick=()=>show('reason');
-    document.getElementById('homeBook').onclick=()=>show('reason');
-    document.getElementById('homeReschedule').onclick=()=>show('reason');
-    document.getElementById('reschedule').onclick=()=>show('reason');
+    const startBooking=mode=>{
+      state.bookingMode=mode;
+      if(mode==='reschedule'){
+        reasonInput.value=state.appointment.reason;
+        selectedTime=timeLabels[state.appointment.time]?state.appointment.time:'10:30';
+      }else{
+        reasonInput.value='General consultation';
+        selectedTime='10:30';
+      }
+      state.reason=reasonInput.value;
+      state.selectedTime=selectedTime;
+      document.querySelectorAll('.slot').forEach(slot=>{
+        const conflicted=slot.dataset.time==='09:00'&&state.slotConflictHandled===true;
+        slot.disabled=conflicted;
+        slot.querySelector('span').textContent=conflicted?'Just booked':'Available time';
+        slot.classList.toggle('selected',slot.dataset.time===selectedTime);
+        slot.setAttribute('aria-pressed',String(slot.dataset.time===selectedTime));
+      });
+      document.getElementById('slotConflict').hidden=true;
+      document.getElementById('review').disabled=!selectedTime;
+      show('reason');
+    };
+    document.getElementById('homeBook').onclick=()=>startBooking('new');
+    document.getElementById('homeReschedule').onclick=()=>startBooking('reschedule');
+    document.getElementById('reschedule').onclick=()=>startBooking('reschedule');
+    document.getElementById('book').onclick=()=>startBooking('new');
     document.querySelectorAll('.navitem,[data-screen]').forEach(item=>item.onclick=()=>show(item.dataset.screen));
     document.querySelectorAll('[data-back]').forEach(button=>button.onclick=()=>show(button.dataset.back));
     document.getElementById('chooseSlot').onclick=()=>show('slot');
     reasonInput.addEventListener('change',()=>{state.reason=reasonInput.value;persist()});
-    clinicianInput.addEventListener('change',()=>{state.clinician=clinicianInput.value;persist()});
-    document.querySelectorAll('.slot').forEach(button=>button.onclick=()=>{document.querySelectorAll('.slot').forEach(slot=>slot.classList.remove('selected'));button.classList.add('selected');selectedTime=button.dataset.time;state.selectedTime=selectedTime;persist()});
-    document.getElementById('review').onclick=()=>{document.getElementById('reviewReason').textContent=reasonInput.value+' · '+clinicianInput.value;document.getElementById('reviewTime').textContent='Tuesday, 15 Dec · '+timeLabels[selectedTime];show('reviewScreen')};
+    document.querySelectorAll('.slot').forEach(button=>button.onclick=()=>{document.querySelectorAll('.slot').forEach(slot=>{slot.classList.remove('selected');slot.setAttribute('aria-pressed','false')});button.classList.add('selected');button.setAttribute('aria-pressed','true');selectedTime=button.dataset.time;state.selectedTime=selectedTime;document.getElementById('review').disabled=false;persist()});
+    document.getElementById('review').onclick=()=>{
+      if(selectedTime==='09:00'&&!state.slotConflictHandled){
+        state.slotConflictHandled=true;
+        state.selectedTime='';
+        selectedTime='';
+        const conflict=document.getElementById('slotConflict');
+        conflict.textContent='That time was just booked. Your visit details are saved; choose another available time.';
+        conflict.hidden=false;
+        const unavailable=document.querySelector('.slot[data-time="09:00"]');
+        unavailable.disabled=true;
+        unavailable.classList.remove('selected');
+        unavailable.setAttribute('aria-pressed','false');
+        unavailable.querySelector('span').textContent='Just booked';
+        document.getElementById('review').disabled=true;
+        persist();
+        document.querySelector('.slot:not(:disabled)').focus();
+        return;
+      }
+      document.getElementById('reviewReason').textContent=reasonInput.value;
+      document.getElementById('reviewTime').textContent='Tuesday, 15 Dec · '+timeLabels[selectedTime];
+      show('reviewScreen');
+    };
     document.getElementById('confirm').onclick=()=>{state.appointment={reason:reasonInput.value,time:selectedTime,status:'Confirmed'};renderAppointment();show('appointments')};
-    document.getElementById('cancel').onclick=()=>{document.getElementById('cancelConfirm').hidden=false;document.getElementById('confirmCancel').focus()};
-    document.getElementById('keepAppointment').onclick=()=>document.getElementById('cancelConfirm').hidden=true;
-    document.getElementById('confirmCancel').onclick=()=>{state.appointment.status='Cancelled';renderAppointment();document.getElementById('cancelConfirm').hidden=true;persist()};
-    document.getElementById('textSize').onclick=event=>{state.largeText=!state.largeText;document.body.classList.toggle('large-text',state.largeText);event.currentTarget.textContent=state.largeText?'Standard text':'Increase text';persist()};
+    document.getElementById('textSize').onclick=event=>{
+      state.largeText=!state.largeText;
+      document.body.classList.toggle('large-text',state.largeText);
+      event.currentTarget.setAttribute('aria-pressed',String(state.largeText));
+      event.currentTarget.setAttribute('aria-label',state.largeText?'Use standard text':'Use larger text');
+      persist();
+    };
   </script>
   <script src="unicare-auth.js"></script>
 </body>

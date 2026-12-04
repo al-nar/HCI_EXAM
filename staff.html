@@ -7,7 +7,7 @@
     :root{--ink:#182230;--muted:#667085;--line:#e3e7ec;--blue:#1f5ea8;--blue-soft:#edf4fb;--green:#176b4d;--amber:#a15c00;--canvas:#f4f6f8;--paper:#fff}
     *{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--canvas)}button,select,input{font:inherit}.topbar{height64px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;padding0 28px}.brand{display:flex;align-items:center;gap9px;font-weight800}.brandmark{width28px;height28px;border-radius7px;background:var(--green);color:white;display:grid;place-items:center}.workspace{margin-left:32px;font-size13px;color:var(--muted);border-left:1px solid var(--line);padding-left20px}.top-actions{margin-left:auto;display:flex;align-items:center;gap12px}.avatar{width34px;height34px;border-radius50%;background:#edf1f5;display:grid;place-items:center;font-size12px;font-weight800}.shell{max-width:1240px;margin0 auto;padding24px 28px}.page-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom18px}.page-head h1{font-size24px;margin4px 0}.page-head p{margin0;color:var(--muted);font-size13px}.toolbar{display:flex;gap8px}.btn{height40px;border:1px solid var(--line);border-radius8px;background:white;padding0 12px;color:var(--ink);font-weight700}.btn.primary{border-color:var(--blue);background:var(--blue);color:white}.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap16px}.card{background:white;border:1px solid var(--line);border-radius12px}.card-head{height58px;padding0 18px;border-bottom:1px solid var(--line);display:flex;align-items:center}.card-head h2{font-size15px;margin0}.count{margin-left:auto;border-radius999px;background:#fff3dc;color:var(--amber);font-size12px;font-weight800;padding5px 9px}.queue-row{display:grid;grid-template-columns:72px minmax(190px,1fr) 136px 40px;align-items:center;gap12px;min-height72px;padding10px 18px;border-bottom:1px solid #edf0f3}.queue-row:last-child{border0}.time{font-size13px;font-weight800}.patient strong{display:block;font-size14px}.patient span,.room{color:var(--muted);font-size12px}.status{height36px;border:1px solid var(--line);border-radius8px;background:white;width100%}.row-action{border:0;background:transparent;font-size18px;color:var(--muted)}.exception{padding18px}.field label{display:block;font-size12px;font-weight800;margin-bottom7px}.field select{height42px;width100%;border:1px solid var(--line);border-radius8px;background:white;padding0 10px}.notice{margin14px 0;border-radius9px;padding12px;font-size13px;line-height1.45}.notice.error{background:#fff1f0;border:1px solid #f1c0bb;color:#942e25}.notice.success{background:#edf7f2;border:1px solid #b8dfca;color:#176b4d}.full{width100%;margin-top10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap12px;margin-bottom16px}.stat{background:white;border:1px solid var(--line);border-radius10px;padding14px}.stat span{display:block;color:var(--muted);font-size12px}.stat strong{display:block;font-size20px;margin-top5px}@media(max-width900px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.queue-row{grid-template-columns58px minmax(140px,1fr) 130px}.row-action{display:none}}@media(max-width600px){.topbar{padding0 16px}.workspace{display:none}.shell{padding20px 12px}.stats{grid-template-columns:1fr}.queue-row{grid-template-columns52px 1fr}.status{grid-column:2;margin-top5px}}
   </style>
-  <link rel="stylesheet" href="unicare-ui.css?v=card-hover-v2">
+  <link rel="stylesheet" href="unicare-ui.css?v=exam-sequence-4">
   <script src="unicare-storage.js"></script>
 </head>
 <body data-unicare-role="staff">
@@ -23,14 +23,17 @@
   <header class="topbar"><div class="brand">Reception desk</div><div class="top-actions"><button class="btn" id="notifications" aria-expanded="false">Notifications</button><div class="avatar">JN</div></div><div class="notification-popover" id="notificationPopover" hidden><strong>All caught up</strong><span>No new patient-flow alerts.</span></div></header>
   <main class="shell">
     <header class="page-head" id="today-overview"><div><h1>Patient flow</h1><p>Wednesday, 10 December 2026</p></div><div class="toolbar"><button class="btn" id="exportQueue">Export queue</button><button class="btn primary" id="openCheckIn">Check in patient</button></div></header>
+    <details class="workflow-guide"><summary>First-week guide</summary><p>Search for a patient, update their status from the queue, or use “Resolve exception” for a late arrival or double booking. Changes are saved in this browser.</p></details>
+    <details class="expert-tools"><summary>Daily expert tools and keyboard shortcuts</summary><p>Bulk update selected appointments below. Shortcuts: <kbd>Alt</kbd>+<kbd>/</kbd> search, <kbd>Alt</kbd>+<kbd>C</kbd> check in, <kbd>Alt</kbd>+<kbd>E</kbd> resolve an exception.</p></details>
     <section class="stats"><article class="stat"><span>Waiting</span><strong>2 patients</strong></article><article class="stat"><span>Average wait</span><strong>18 min</strong></article><article class="stat"><span>Checked in</span><strong>12 today</strong></article></section>
     <div class="grid">
       <section class="card" id="today-queue"><div class="card-head queue-head"><h2>Today’s queue</h2><label class="queue-search"><span>⌕</span><input id="patientSearch" type="search" placeholder="Find patient" aria-label="Find patient"></label><span class="count">2 waiting</span></div>
-        <div class="queue-row" data-patient="Ada Mensah"><div class="time">09:10</div><div class="patient"><strong>Ada Mensah</strong><span>General consultation · Room 3</span></div><select class="status" aria-label="Ada status"><option>Waiting</option><option>Arrived</option><option>With nurse</option><option>Complete</option></select><button class="row-action" aria-label="Check in Ada Mensah" data-checkin="Ada Mensah">›</button></div>
-        <div class="queue-row" data-patient="Leo Chen"><div class="time">09:30</div><div class="patient"><strong>Leo Chen</strong><span>Test follow-up · Room 1</span></div><select class="status" aria-label="Leo status"><option>With nurse</option><option>Waiting</option><option>Arrived</option><option>Complete</option></select><button class="row-action" aria-label="Check in Leo Chen" data-checkin="Leo Chen">›</button></div>
-        <div class="queue-row" data-patient="Sam N."><div class="time">10:00</div><div class="patient"><strong>Sam N.</strong><span>Repeat prescription · Room 2</span></div><select class="status" aria-label="Sam status"><option>Waiting</option><option>Arrived</option><option>Complete</option></select><button class="row-action" aria-label="Check in Sam N." data-checkin="Sam N.">›</button></div>
+        <div class="queue-row" data-patient="Ada Mensah"><label class="queue-select"><input type="checkbox" aria-label="Select Ada Mensah"></label><div class="time">09:10</div><div class="patient"><strong>Ada Mensah</strong><span>General consultation · Room 3</span></div><select class="status" aria-label="Ada status"><option>Waiting</option><option>Arrived</option><option>With nurse</option><option>Complete</option></select><button class="row-action" aria-label="Check in Ada Mensah" data-checkin="Ada Mensah">›</button></div>
+        <div class="queue-row" data-patient="Leo Chen"><label class="queue-select"><input type="checkbox" aria-label="Select Leo Chen"></label><div class="time">09:30</div><div class="patient"><strong>Leo Chen</strong><span>Test follow-up · Room 1</span></div><select class="status" aria-label="Leo status"><option>With nurse</option><option>Waiting</option><option>Arrived</option><option>Complete</option></select><button class="row-action" aria-label="Check in Leo Chen" data-checkin="Leo Chen">›</button></div>
+        <div class="queue-row" data-patient="Sam N."><label class="queue-select"><input type="checkbox" aria-label="Select Sam N."></label><div class="time">10:30</div><div class="patient"><strong>Sam N.</strong><span>General consultation · Room 2</span></div><select class="status" aria-label="Sam status"><option>Waiting</option><option>Arrived</option><option>With nurse</option><option>Complete</option></select><button class="row-action" aria-label="Check in Sam N." data-checkin="Sam N.">›</button></div>
+        <details class="bulk-tools"><summary>Bulk update selected appointments</summary><div class="bulk-controls"><label for="bulkStatus">Set selected patients to</label><select id="bulkStatus"><option>Arrived</option><option>With nurse</option><option>Complete</option></select><button class="btn primary" id="applyBulkStatus">Apply update</button></div><p id="bulkNotice" role="status"></p></details>
       </section>
-      <aside class="card" id="resolve-exception"><div class="card-head"><h2>Resolve exception</h2></div><div class="exception"><div class="field"><label for="exception">Patient or issue</label><select id="exception"><option value="">Select an issue</option><option value="late">Late arrival — Maria A.</option><option value="double">Double booking — 10:30 AM</option></select></div><div id="staffNotice"></div><button class="btn primary full" id="handle">Review options</button></div></aside>
+      <aside class="card" id="resolve-exception"><div class="card-head"><h2>Resolve exception</h2></div><div class="exception"><div class="field"><label for="exception">Patient or issue</label><select id="exception"><option value="">Select an issue</option><option value="late">Late arrival — Maria A.</option><option value="double">Double booking — 10:30 AM</option></select></div><div id="staffNotice" aria-live="polite"></div><div class="field" id="exceptionActionField" hidden><label for="exceptionAction">Resolution option</label><select id="exceptionAction"></select></div><button class="btn primary full" id="handle">Review options</button><button class="btn full" id="applyException" hidden>Apply resolution</button><details class="exception-audit"><summary>Recent resolution notes</summary><ul id="exceptionAuditList"></ul></details></div></aside>
     </div>
   </main>
   <div class="staff-toast" id="staffToast" role="status" hidden></div>
@@ -48,45 +51,305 @@
     const staffStorageKey='unicare:staff:data';
     const savedStaffState=window.UniCareStorage.read(staffStorageKey,null);
     const defaultStatuses={'Ada Mensah':'Waiting','Leo Chen':'With nurse','Sam N.':'Waiting'};
-    const savedStatuses=savedStaffState?.statuses||{};
-    const checkedInCount=Number.isInteger(savedStaffState?.checkedIn)?savedStaffState.checkedIn:12;
-    document.querySelectorAll('.queue-row').forEach(row=>{
-      const name=row.dataset.patient;
-      const select=row.querySelector('.status');
-      const status=savedStatuses[name];
-      if([...select.options].some(option=>option.value===status))select.value=status;
-      else select.value=defaultStatuses[name];
-      select.dataset.countedIn=savedStaffState?.countedIn?.[name]?'true':'false';
-    });
+    const defaultCountedIn={'Leo Chen':true};
+    const queue=document.getElementById('today-queue');
     const checkedInLabel=document.querySelector('.stats .stat:last-child strong');
-    checkedInLabel.textContent=checkedInCount+' today';
-    const saveStaffState=()=>window.UniCareStorage.write(staffStorageKey,{
-      statuses:Object.fromEntries([...document.querySelectorAll('.queue-row')].map(row=>[row.dataset.patient,row.querySelector('.status').value])),
-      countedIn:Object.fromEntries([...document.querySelectorAll('.queue-row')].map(row=>[row.dataset.patient,row.querySelector('.status').dataset.countedIn==='true'])),
-      checkedIn:parseInt(checkedInLabel.textContent,10),
-      exception:document.getElementById('exception').value
-    });
-    document.getElementById('exception').value=savedStaffState?.exception||'';
-    document.getElementById('exception').addEventListener('change',saveStaffState);
-    document.getElementById('handle').onclick=()=>{const v=document.getElementById('exception').value,n=document.getElementById('staffNotice');if(v==='late')n.innerHTML='<div class="notice success"><strong>Late arrival</strong><br>Offer the next available slot and update the queue.</div>';else if(v==='double')n.innerHTML='<div class="notice error"><strong>Booking conflict</strong><br>Verify both appointments before updating the queue.</div>';else n.innerHTML='<div class="notice error">Choose an issue to continue.</div>'};
-    document.getElementById('patientSearch').addEventListener('input',event=>{const query=event.target.value.trim().toLowerCase();document.querySelectorAll('.queue-row').forEach(row=>{row.hidden=!row.innerText.toLowerCase().includes(query)})});
-    const dialog=document.getElementById('checkInDialog');
-    const openDialog=(patient='')=>{document.getElementById('checkInPatient').value=patient;document.getElementById('checkInNotice').textContent='';dialog.hidden=false;document.getElementById('checkInPatient').focus()};
-    const closeDialog=()=>{dialog.hidden=true;document.getElementById('openCheckIn').focus()};
-    document.getElementById('openCheckIn').onclick=()=>openDialog();
-    document.getElementById('closeCheckIn').onclick=closeDialog;
-    document.getElementById('cancelCheckIn').onclick=closeDialog;
-    document.querySelectorAll('[data-checkin]').forEach(button=>button.onclick=()=>openDialog(button.dataset.checkin));
     const waitingLabel=document.querySelector('.stats .stat:first-child strong');
     const queueCount=document.querySelector('.count');
-    const updateQueueMetrics=()=>{const waiting=[...document.querySelectorAll('.queue-row .status')].filter(select=>select.value==='Waiting').length;waitingLabel.textContent=waiting+' patient'+(waiting===1?'':'s');queueCount.textContent=waiting+' waiting'};
-    document.querySelectorAll('.queue-row .status').forEach(select=>select.addEventListener('change',()=>{const wasCounted=select.dataset.countedIn==='true';if(select.value==='Arrived'&&!wasCounted){checkedInLabel.textContent=(parseInt(checkedInLabel.textContent,10)+1)+' today';select.dataset.countedIn='true'}else if(select.value!=='Arrived'&&wasCounted){checkedInLabel.textContent=Math.max(0,parseInt(checkedInLabel.textContent,10)-1)+' today';select.dataset.countedIn='false'}updateQueueMetrics();saveStaffState()}));
+    const toast=document.getElementById('staffToast');
+    const checkedInCount=Number.isInteger(savedStaffState?.checkedIn)?savedStaffState.checkedIn:12;
+    checkedInLabel.textContent=checkedInCount+' today';
+
+    function createQueueRow(record){
+      const row=document.createElement('div');
+      row.className='queue-row';
+      row.dataset.patient=record.name;
+      row.dataset.added='true';
+      const selection=document.createElement('label');
+      selection.className='queue-select';
+      const checkbox=document.createElement('input');
+      checkbox.type='checkbox';
+      checkbox.setAttribute('aria-label','Select '+record.name);
+      selection.append(checkbox);
+      const time=document.createElement('div');
+      time.className='time';
+      time.textContent=record.time;
+      const patient=document.createElement('div');
+      patient.className='patient';
+      const name=document.createElement('strong');
+      name.textContent=record.name;
+      const detail=document.createElement('span');
+      detail.textContent=record.detail;
+      patient.append(name,detail);
+      const status=document.createElement('select');
+      status.className='status';
+      status.setAttribute('aria-label',record.name+' status');
+      for(const value of ['Waiting','Arrived','With nurse','Complete']){
+        const option=document.createElement('option');
+        option.value=value;
+        option.textContent=value;
+        status.append(option);
+      }
+      status.value=record.status;
+      status.dataset.countedIn=record.countedIn?'true':'false';
+      const checkIn=document.createElement('button');
+      checkIn.className='row-action';
+      checkIn.type='button';
+      checkIn.textContent='›';
+      checkIn.dataset.checkin=record.name;
+      checkIn.setAttribute('aria-label','Check in '+record.name);
+      row.append(selection,time,patient,status,checkIn);
+      queue.insertBefore(row,queue.querySelector('.bulk-tools'));
+      checkIn.onclick=()=>openDialog(record.name);
+      return row;
+    }
+
+    for(const record of Array.isArray(savedStaffState?.addedPatients)?savedStaffState.addedPatients:[]){
+      if(record&&typeof record.name==='string'&&typeof record.time==='string'&&typeof record.detail==='string'&&['Waiting','Arrived','With nurse','Complete'].includes(record.status)){
+        createQueueRow(record);
+      }
+    }
+    const savedStatuses=savedStaffState?.statuses||{};
+    document.querySelectorAll('.queue-row').forEach(row=>{
+      const select=row.querySelector('.status');
+      const status=savedStatuses[row.dataset.patient];
+      if([...select.options].some(option=>option.value===status))select.value=status;
+      else if(defaultStatuses[row.dataset.patient])select.value=defaultStatuses[row.dataset.patient];
+      const savedCountedIn=savedStaffState?.countedIn?.[row.dataset.patient];
+      if(typeof savedCountedIn==='boolean')select.dataset.countedIn=String(savedCountedIn);
+      else if(defaultCountedIn[row.dataset.patient])select.dataset.countedIn='true';
+    });
+
+    const getRows=()=>[...queue.querySelectorAll('.queue-row')];
+    const saveStaffState=()=>window.UniCareStorage.write(staffStorageKey,{
+      statuses:Object.fromEntries(getRows().map(row=>[row.dataset.patient,row.querySelector('.status').value])),
+      countedIn:Object.fromEntries(getRows().map(row=>[row.dataset.patient,row.querySelector('.status').dataset.countedIn==='true'])),
+      addedPatients:getRows().filter(row=>row.dataset.added==='true').map(row=>({
+        name:row.dataset.patient,
+        time:row.querySelector('.time').textContent,
+        detail:row.querySelector('.patient span').textContent,
+        status:row.querySelector('.status').value,
+        countedIn:row.querySelector('.status').dataset.countedIn==='true'
+      })),
+      checkedIn:parseInt(checkedInLabel.textContent,10),
+      exception:document.getElementById('exception').value,
+      audit:auditHistory.slice(-20)
+    });
+    document.getElementById('exception').value=savedStaffState?.exception||'';
+    document.getElementById('exception').addEventListener('change',()=>{
+      document.getElementById('staffNotice').textContent='';
+      document.getElementById('exceptionActionField').hidden=true;
+      document.getElementById('applyException').hidden=true;
+      document.getElementById('handle').hidden=false;
+      saveStaffState();
+    });
+    document.getElementById('patientSearch').addEventListener('input',event=>{
+      const query=event.target.value.trim().toLowerCase();
+      getRows().forEach(row=>{row.hidden=!row.innerText.toLowerCase().includes(query)});
+    });
+
+    const dialog=document.getElementById('checkInDialog');
+    let dialogOpener=document.getElementById('openCheckIn');
+    const openDialog=(patient='',opener=document.getElementById('openCheckIn'))=>{
+      dialogOpener=opener;
+      document.getElementById('checkInPatient').value=patient;
+      document.getElementById('checkInNotice').textContent='';
+      dialog.hidden=false;
+      document.getElementById('checkInPatient').focus();
+    };
+    const closeDialog=()=>{
+      dialog.hidden=true;
+      dialogOpener.focus();
+    };
+    document.getElementById('openCheckIn').onclick=event=>openDialog('',event.currentTarget);
+    document.getElementById('closeCheckIn').onclick=closeDialog;
+    document.getElementById('cancelCheckIn').onclick=closeDialog;
+    document.querySelectorAll('[data-checkin]').forEach(button=>button.onclick=()=>openDialog(button.dataset.checkin,button));
+
+    const updateQueueMetrics=()=>{
+      const waiting=getRows().filter(row=>row.querySelector('.status').value==='Waiting').length;
+      waitingLabel.textContent=waiting+' patient'+(waiting===1?'':'s');
+      queueCount.textContent=waiting+' waiting';
+    };
+    function attachStatusHandler(select){
+      select.addEventListener('change',()=>{
+        if(select.value!=='Waiting'&&select.dataset.countedIn!=='true'){
+          checkedInLabel.textContent=(parseInt(checkedInLabel.textContent,10)+1)+' today';
+          select.dataset.countedIn='true';
+        }
+        updateQueueMetrics();
+        saveStaffState();
+      });
+    }
+    document.querySelectorAll('.queue-row .status').forEach(attachStatusHandler);
     updateQueueMetrics();
-    document.getElementById('confirmCheckIn').onclick=()=>{const name=document.getElementById('checkInPatient').value;if(!name){document.getElementById('checkInNotice').innerHTML='<div class="notice error">Choose a patient to continue.</div>';return}const row=[...document.querySelectorAll('.queue-row')].find(item=>item.dataset.patient===name);if(row){const status=row.querySelector('.status');status.value='Arrived';status.dispatchEvent(new Event('change',{bubbles:true}))}else{checkedInLabel.textContent=(parseInt(checkedInLabel.textContent,10)+1)+' today';saveStaffState()}closeDialog();const toast=document.getElementById('staffToast');toast.textContent=name+' checked in. Queue updated.';toast.hidden=false;setTimeout(()=>toast.hidden=true,2800)};
-    document.getElementById('notifications').onclick=event=>{const pop=document.getElementById('notificationPopover');pop.hidden=!pop.hidden;event.currentTarget.setAttribute('aria-expanded',String(!pop.hidden))};
-    document.getElementById('exportQueue').onclick=()=>{const rows=[['Time','Patient','Visit and room','Status'],... [...document.querySelectorAll('.queue-row')].map(row=>[row.querySelector('.time').innerText,row.querySelector('.patient strong').innerText,row.querySelector('.patient span').innerText,row.querySelector('.status').value])];const csv=rows.map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\\n');const link=document.createElement('a');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));link.href=url;link.download='unicare-todays-queue.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+
+    function upsertPatient(record){
+      let row=getRows().find(item=>item.dataset.patient===record.name);
+      if(!row){
+        row=createQueueRow({...record,countedIn:false});
+        attachStatusHandler(row.querySelector('.status'));
+      }
+      row.dataset.added='true';
+      row.querySelector('.time').textContent=record.time;
+      row.querySelector('.patient span').textContent=record.detail;
+      const select=row.querySelector('.status');
+      select.value=record.status;
+      if(record.status!=='Waiting'&&select.dataset.countedIn!=='true'){
+        checkedInLabel.textContent=(parseInt(checkedInLabel.textContent,10)+1)+' today';
+        select.dataset.countedIn='true';
+      }
+      select.dispatchEvent(new Event('change',{bubbles:true}));
+      return row;
+    }
+    function announce(message){
+      toast.textContent=message;
+      toast.hidden=false;
+      window.setTimeout(()=>{toast.hidden=true},2800);
+    }
+    document.getElementById('confirmCheckIn').onclick=()=>{
+      const name=document.getElementById('checkInPatient').value;
+      if(!name){
+        document.getElementById('checkInNotice').textContent='Choose a patient to continue.';
+        return;
+      }
+      let row=getRows().find(item=>item.dataset.patient===name);
+      if(!row)row=upsertPatient({name,time:'Now',detail:'Walk-in · Room to be assigned',status:'Arrived'});
+      const status=row.querySelector('.status');
+      status.value='Arrived';
+      status.dispatchEvent(new Event('change',{bubbles:true}));
+      closeDialog();
+      announce(name+' checked in. Queue updated.');
+    };
+
+    const exceptionSelect=document.getElementById('exception');
+    const exceptionAction=document.getElementById('exceptionAction');
+    const exceptionActionField=document.getElementById('exceptionActionField');
+    const staffNotice=document.getElementById('staffNotice');
+    const applyException=document.getElementById('applyException');
+    const handleException=document.getElementById('handle');
+    const auditList=document.getElementById('exceptionAuditList');
+    const auditHistory=Array.isArray(savedStaffState?.audit)?savedStaffState.audit:[];
+    const renderAudit=()=>{
+      auditList.replaceChildren();
+      auditHistory.slice(-5).reverse().forEach(item=>{
+        const entry=document.createElement('li');
+        entry.textContent=item;
+        auditList.append(entry);
+      });
+    };
+    renderAudit();
+    handleException.onclick=()=>{
+      const issue=exceptionSelect.value;
+      if(!issue){
+        staffNotice.innerHTML='<div class="notice error">Choose an issue to continue.</div>';
+        return;
+      }
+      const options=issue==='late'
+        ?[['waiting','Add to queue as waiting'],['next','Offer next available slot · 11:00 AM'],['transfer','Transfer to nurse · Room 1']]
+        :[['move','Move Maria A. to 11:00 AM · Room 2'],['split','Keep 10:30 AM; assign Maria A. to Room 4']];
+      exceptionAction.replaceChildren();
+      for(const [value,label] of options){
+        const option=document.createElement('option');
+        option.value=value;
+        option.textContent=label;
+        exceptionAction.append(option);
+      }
+      staffNotice.innerHTML=issue==='late'
+        ?'<div class="notice success"><strong>Late arrival · Maria A.</strong><br>Appointment details are fictional. Choose how to place the arrival, then confirm to update the queue.</div>'
+        :'<div class="notice error"><strong>Double booking · 10:30 AM</strong><br>Sam N. and Maria A. are booked at the same time. Keep both records and choose a room or time adjustment.</div>';
+      exceptionActionField.hidden=false;
+      applyException.hidden=false;
+      handleException.hidden=true;
+      exceptionAction.focus();
+    };
+    applyException.onclick=()=>{
+      const issue=exceptionSelect.value;
+      const action=exceptionAction.value;
+      if(issue==='late'){
+        const placement={
+          waiting:{time:'09:45',detail:'Late arrival · Room 2',status:'Waiting',message:'Maria A. added to the queue as waiting.'},
+          next:{time:'11:00',detail:'General consultation · Room 2 · New slot',status:'Waiting',message:'Maria A. moved to the next available slot at 11:00.'},
+          transfer:{time:'09:45',detail:'Transferred to nurse · Room 1',status:'With nurse',message:'Maria A. transferred to the nurse queue.'}
+        }[action];
+        if(!placement)return;
+        upsertPatient({name:'Maria A.',...placement});
+        auditHistory.push('Late arrival: '+placement.message);
+        staffNotice.innerHTML='<div class="notice success">'+placement.message+' Queue and resolution note updated.</div>';
+        announce(placement.message);
+      }else if(issue==='double'){
+        const placement={
+          move:{time:'11:00',detail:'General consultation · Room 2 · Rescheduled',message:'Maria A. moved to 11:00 AM in Room 2; Sam N. remains at 10:30.'},
+          split:{time:'10:30',detail:'General consultation · Room 4 · Conflict resolved',message:'Maria A. assigned to Room 4 at 10:30; both appointments remain booked.'}
+        }[action];
+        if(!placement)return;
+        upsertPatient({name:'Maria A.',...placement,status:'Waiting'});
+        auditHistory.push('Double booking: '+placement.message);
+        staffNotice.innerHTML='<div class="notice success">'+placement.message+' Queue and resolution note updated.</div>';
+        announce(placement.message);
+      }
+      exceptionActionField.hidden=true;
+      applyException.hidden=true;
+      handleException.hidden=false;
+      handleException.textContent='Review another issue';
+      renderAudit();
+      saveStaffState();
+    };
+
+    document.getElementById('applyBulkStatus').onclick=()=>{
+      const selected=getRows().filter(row=>row.querySelector('.queue-select input')?.checked);
+      const notice=document.getElementById('bulkNotice');
+      if(!selected.length){
+        notice.textContent='Select at least one patient first.';
+        return;
+      }
+      selected.forEach(row=>{
+        const status=row.querySelector('.status');
+        status.value=document.getElementById('bulkStatus').value;
+        status.dispatchEvent(new Event('change',{bubbles:true}));
+        row.querySelector('.queue-select input').checked=false;
+      });
+      notice.textContent=selected.length+' patient'+(selected.length===1?'':'s')+' updated.';
+    };
+    document.getElementById('notifications').onclick=event=>{
+      const pop=document.getElementById('notificationPopover');
+      pop.hidden=!pop.hidden;
+      event.currentTarget.setAttribute('aria-expanded',String(!pop.hidden));
+    };
+    document.getElementById('exportQueue').onclick=()=>{
+      const rows=[['Time','Patient','Visit and room','Status'],...getRows().map(row=>[
+        row.querySelector('.time').innerText,
+        row.querySelector('.patient strong').innerText,
+        row.querySelector('.patient span').innerText,
+        row.querySelector('.status').value
+      ])];
+      const csv=rows.map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\\n');
+      const link=document.createElement('a');
+      const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+      link.href=url;
+      link.download='unicare-todays-queue.csv';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    };
+    document.addEventListener('keydown',event=>{
+      if(!event.altKey||event.ctrlKey||event.metaKey)return;
+      if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;
+      const shortcuts={'/':()=>document.getElementById('patientSearch').focus(),c:()=>openDialog(),e:()=>{location.hash='resolve-exception';exceptionSelect.focus()}};
+      const action=shortcuts[event.key.toLowerCase()];
+      if(action){event.preventDefault();action()}
+    });
     const staffNavLinks=[...document.querySelectorAll('.staff-sidebar .side-link')];
-    const updateStaffNavigation=()=>{const current=location.hash.slice(1)||'today-overview';staffNavLinks.forEach(link=>{const active=link.hash.slice(1)===current;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')})};
+    const updateStaffNavigation=()=>{
+      const current=location.hash.slice(1)||'today-overview';
+      staffNavLinks.forEach(link=>{
+        const active=link.hash.slice(1)===current;
+        link.classList.toggle('active',active);
+        if(active)link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+    };
     window.addEventListener('hashchange',updateStaffNavigation);
     updateStaffNavigation();
   </script>
