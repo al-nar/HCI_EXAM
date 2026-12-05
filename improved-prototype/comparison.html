@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniCare | Before and after</title>
+  <style>
+    :root{font-family:Inter,Arial,sans-serif;color:#182230;background:#f3f5f8}
+    *{box-sizing:border-box}
+    body{margin:0}
+    header{padding:18px 24px;background:#fff;border-bottom:1px solid #dfe4ea;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    h1{font-size:20px;margin:0}
+    label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+    select{font:inherit;padding:8px 10px;border:1px solid #cbd2dc;border-radius:6px;background:#fff}
+    .note{padding:10px 24px;margin:0;color:#475467;font-size:13px}
+    main{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 12px}
+    section{min-width:0}
+    h2{font-size:14px;margin:0;padding:10px 12px;background:#e8edf3;border:1px solid #d5dce5;border-bottom:0}
+    iframe{display:block;width:100%;height:calc(100vh - 148px);min-height:560px;border:1px solid #d5dce5;background:#fff}
+    @media(max-width:800px){header{align-items:flex-start;flex-direction:column}main{grid-template-columns:1fr}iframe{height:75vh;min-height:520px}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>UniCare prototype comparison</h1>
+    <label for="role">Choose a role
+      <select id="role">
+        <option value="student">Student app</option>
+        <option value="staff">Staff dashboard</option>
+        <option value="manager">Manager dashboard</option>
+      </select>
+    </label>
+  </header>
+  <p class="note">Try the same task on each side. The original and improved versions use separate saved demo data. Improvements are implemented; they have not yet been retested with participants.</p>
+  <main>
+    <section>
+      <h2>BEFORE · Original prototype</h2>
+      <iframe id="before" title="Original prototype"></iframe>
+    </section>
+    <section>
+      <h2>AFTER · Improved prototype</h2>
+      <iframe id="after" title="Improved prototype"></iframe>
+    </section>
+  </main>
+  <script>
+    const role=document.getElementById('role');
+    const before=document.getElementById('before');
+    const after=document.getElementById('after');
+    const updateFrames=()=>{
+      before.src=`../${role.value}.html`;
+      after.src=`${role.value}.html`;
+    };
+    role.addEventListener('change',updateFrames);
+    updateFrames();
+  </script>
+</body>
+</html>
